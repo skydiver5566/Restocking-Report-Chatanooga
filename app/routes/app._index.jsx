@@ -341,7 +341,15 @@ export const action = async ({ request }) => {
 /* -------------------------------------------------------------------------- */
 /*                           CLIENT-SIDE COMPONENT                            */
 /* -------------------------------------------------------------------------- */
+import { useLoaderData } from "react-router-dom";
+
+export async function loader({ request }) {
+  const { session } = await authenticate.admin(request);
+  return { shop: session.shop };
+}
+
 export default function RestockingReport() {
+  const { shop } = useLoaderData();
   const data = useActionData();
   const navigation = useNavigation();
   const [startDate, setStartDate] = useState("");
@@ -349,7 +357,8 @@ export default function RestockingReport() {
   const loading = navigation.state === "submitting";
 
   return (
-    <Page title="Restocking Report Wilmington">
+    <Page title={`Restocking Report (${shop})`}>
+
       <style>
         {`
           table {
